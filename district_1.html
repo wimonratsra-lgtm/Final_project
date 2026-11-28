@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Color - District</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<main class="district-page">
+
+    <!-- HEADER -->
+    <header class="district-header">
+
+        <div class="chapter-title">
+        </div>
+
+        <div class="chapter-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </header>
+
+    <!-- QUESTION -->
+    <section class="district-question">
+        <h2>
+            ดวงไฟพาเธอเดินเข้ามาที่ใกล้ตัวที่สุด
+            <br>
+            เธอจะเลือกไปที่ไหน ?
+        </h2>
+    </section>
+
+    <!-- DISTRICT CARDS -->
+    <section class="district-list">
+
+        <button class="district-card" data-value="art">
+            <div class="district-image art-image">
+                
+            </div>
+            <div class="district-info">
+                <h3>ย่านศิลป์</h3>
+                <p>ถนนแห่งจินตนาการ</p>
+            </div>
+        </button>
+
+        <button class="district-card" data-value="design">
+            <div class="district-image design-image">
+                
+            </div>
+            <div class="district-info">
+                <h3>ย่านดีไซน์</h3>
+                <p>ดินแดนแห่งความคิด</p>
+            </div>
+        </button>
+
+        <button class="district-card" data-value="game">
+            <div class="district-image game-image">
+                
+            </div>
+            <div class="district-info">
+                <h3>ย่านเกม</h3>
+                <p>สนามแห่งการเล่น</p>
+            </div>
+        </button>
+
+        <button class="district-card" data-value="movie">
+            <div class="district-image movie-image">
+                
+            </div>
+            <div class="district-info">
+                <h3>ย่านภาพยนตร์</h3>
+                <p>กำแพงแห่งเรื่องราว</p>
+            </div>
+        </button>
+
+        <button class="district-card" data-value="entertainment">
+            <div class="district-image entertainment-image">
+                
+            </div>
+            <div class="district-info">
+                <h3>ย่านบันเทิง</h3>
+                <p>เวทีแห่งความสุข</p>
+            </div>
+
+            <!-- ANIMATED STARS -->
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+
+
+        </button>
+
+    </section>
+
+    <!-- BUTTONS -->
+    <footer class="district-footer">
+
+        <a href="question.html" class="district-back">
+            ← BACK 
+        </a>
+
+        <button class="district-next" id="districtNext">
+            NEXT →
+        </button>
+
+    </footer>
+
+</main>
+
+<script>
+    const cards = document.querySelectorAll(".district-card");
+    let selectedDistrict = "";
+
+    cards.forEach(card => {
+        card.addEventListener("click", () => {
+
+            cards.forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            card.classList.add("selected");
+            selectedDistrict = card.dataset.value;
+
+        });
+    });
+
+    document.getElementById("districtNext")
+        .addEventListener("click", () => {
+
+            if (!selectedDistrict) {
+                alert("กรุณาเลือกย่านที่ต้องการก่อนนะ");
+                return;
+            }
+
+            localStorage.setItem(
+                "selectedDistrict",
+                selectedDistrict
+            );
+
+            window.location.href = "result.html";
+        });
+</script>
+
+            <script src="click-effect.js"></script>
+
+</body>
+</html>
+
+<!-- ใส่ไว้ล่างสุดก่อนปิด </body> ในทุกไฟล์ HTML -->
+    <script src="click-effect.js"></script>
+</body>
+</html>
